@@ -1,5 +1,6 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { getCompiledLesson } from "@/lib/content";
 import type {
   Exercise as ExerciseData,
   QuizExercise,
@@ -11,6 +12,53 @@ import Terminal from "@/components/lesson/Terminal";
 import Challenge from "@/components/lesson/Challenge";
 import TokenVisualizer from "@/components/lesson/TokenVisualizer";
 import NextWordGame from "@/components/lesson/NextWordGame";
+
+/**
+ * INTERIM LESSON RENDERER (REQ-CP-01, coupling #27).
+ *
+ * MDX is no longer compiled here. Velite compiles it at BUILD time (velite.config.ts →
+ * `.velite/lessons.json`); this component only EVALUATES the already-compiled output.
+ * `next-mdx-remote` is removed from the dependency tree.
+ *
+ * This file is interim by charter: ROOT.4.2 replaces it with BeatRenderer in Phase 3.
+ * Two things must survive that replacement verbatim, and are deliberately unchanged
+ * below so they can be lifted out as-is:
+ *   1. `mdxComponents` — the element/component map (h2 h3 p ul ol li code pre blockquote
+ *      a strong table + Callout TokenVisualizer NextWordGame, plus the locally-closed
+ *      `Exercise`). Every className is byte-identical to the pre-Velite version, so the
+ *      rendered DOM is unchanged (regression floor RF-02/RF-11 anchor here).
+ *   2. `sanitizeQuiz` — strips `correctOptionIds` and `explanation` before any quiz data
+ *      crosses to the client (RF-02). Untouched.
+ */
+
+/**
+ * Render a Velite-compiled MDX function body to a React element tree.
+ *
+ * Velite's default `outputFormat` is `'function-body'`, so `code` is the *body* of a
+ * function that reads its JSX runtime from `arguments[0]` and returns `{ default }`.
+ * It must therefore be built with `new Function` (which yields a non-arrow function that
+ * has `arguments`) and invoked with the runtime object. This is evaluation of a
+ * build-time artifact, not compilation: no MDX parser runs at request time.
+ *
+ * The compiled `default` export is INVOKED DIRECTLY rather than mounted as `<MdxContent/>`.
+ * Mounting it would declare a fresh component identity on every render, which
+ * `react-hooks/static-components` correctly rejects (a new identity remounts the subtree
+ * and would reset state in the interactive widgets the components map injects). Calling
+ * it returns the element tree with no new component identity.
+ */
+function renderCompiledMdx(
+  code: string,
+  components: Record<string, unknown>
+): ReactElement {
+  const factory = new Function(code) as (runtime: {
+    Fragment: unknown;
+    jsx: unknown;
+    jsxs: unknown;
+  }) => {
+    default: (props: { components?: Record<string, unknown> }) => ReactElement;
+  };
+  return factory({ Fragment, jsx, jsxs }).default({ components });
+}
 
 /** Strip answers/explanations so they never reach the client bundle/payload. */
 function sanitizeQuiz(exercise: QuizExercise): ClientQuizExercise {
@@ -103,12 +151,24 @@ const mdxComponents = {
 };
 
 export default function LessonRenderer({
-  mdx,
+  code,
   moduleId,
   lessonId,
   exercises,
 }: {
-  mdx: string;
+  /**
+   * Build-time-compiled MDX (Velite `s.mdx()` function body). Optional: when omitted the
+   * renderer resolves it from the compiled bundle by `moduleId`/`lessonId`, so the
+   * pre-Velite call site — which passes only `mdx`/`moduleId`/`lessonId`/`exercises` —
+   * keeps working unchanged. `src/app/learn/**` belongs to ROOT.4.2, not to this item,
+   * so its call signature is additive-only here.
+   */
+  code?: string;
+  /**
+   * @deprecated Raw MDX source is no longer rendered; compilation moved to build time
+   * (REQ-CP-01). Accepted and ignored so the existing call site still type-checks.
+   */
+  mdx?: string;
   moduleId: string;
   lessonId: string;
   exercises: ExerciseData[];
@@ -158,7 +218,15 @@ export default function LessonRenderer({
     }
   }
 
-  return (
-    <MDXRemote source={mdx} components={{ ...mdxComponents, Exercise }} />
-  );
+  const compiledCode = code ?? getCompiledLesson(moduleId, lessonId)?.code;
+  if (compiledCode === undefined) {
+    return (
+      <Callout kind="warning">
+        Lesson <code>{`${moduleId}/${lessonId}`}</code> has no build-time-compiled
+        content. Run <code>npm run content:build</code> and reload.
+      </Callout>
+    );
+  }
+
+  return renderCompiledMdx(compiledCode, { ...mdxComponents, Exercise });
 }

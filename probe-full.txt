@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 C:/Users/jainv/workplace/ai-learning-app/.claude/worktrees/agent-ad9cdcfddc53d1dfc
+
+stdout | src/lib/zz-probe-renderer.test.tsx > interim renderer: build-time code renders, legacy call style still works
+PROBE loadLesson returns: frontmatter,mdx,code,exercises
+PROBE code is compiled function-body: true
+PROBE raw mdx retained, length: 4649
+PROBE frontmatter.title: Tokens: How AI Reads
+PROBE html length: 18988
+PROBE legacy call style identical: true
+PROBE RF-02 leaked field names: []
+PROBE quiz questions: 4
+PROBE leaked explanation TEXT count: 0
+PROBE fingerprint present: true <- class="mt-10 border-b border-zinc-200 pb-2 text-2x
+PROBE fingerprint present: true <- class="my-4 leading-7 text-zinc-700 dark:text-zinc
+PROBE fingerprint present: true <- class="my-4 list-disc space-y-2 pl-6 text-zinc-700
+PROBE fingerprint present: true <- class="font-semibold text-zinc-900 dark:text-zinc-
+PROBE fingerprint present: true <- class="leading-7"
+PROBE quiz UI rendered (form or button): true
+PROBE question prompt rendered: true <- What does an LLM actually "see" when it reads
+PROBE question prompt rendered: true <- Why does a common word like "cat" become one 
+PROBE question prompt rendered: true <- Why might an AI incorrectly count the number 
+PROBE question prompt rendered: true <- What is the "context window"?
+PROBE options rendered: 16 / 16
+
+stdout | src/lib/zz-probe-renderer.test.tsx > interim renderer: unknown lesson yields the warning callout, not a crash
+PROBE missing-lesson fallback rendered: true
+
+ ✓ src/lib/zz-probe-renderer.test.tsx > interim renderer: build-time code renders, legacy call style still works 44ms
+ ✓ src/lib/zz-probe-renderer.test.tsx > interim renderer: unknown lesson yields the warning callout, not a crash 1ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:27:02
+   Duration  967ms (transform 254ms, setup 0ms, import 615ms, tests 47ms, environment 0ms)
+

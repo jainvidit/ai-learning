@@ -1,0 +1,72 @@
+h1
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+em
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+em
+em
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+em
+ul.my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+li.leading-7
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+em
+em
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+ul.my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+li.leading-7
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+div
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+ul.my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300
+li.leading-7
+em
+li.leading-7
+li.leading-7
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+ul.my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300
+li.leading-7
+li.leading-7
+li.leading-7
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+blockquote.my-4 border-l-4 border-indigo-300 pl-4 italic text-zinc-600 dark:border-indigo-700 dark:text-zinc-400
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+em
+em
+em
+em
+div
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+strong.font-semibold text-zinc-900 dark:text-zinc-100
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
+div
+div
+h2.mt-10 border-b border-zinc-200 pb-2 text-2xl font-bold dark:border-zinc-800
+p.my-4 leading-7 text-zinc-700 dark:text-zinc-300
